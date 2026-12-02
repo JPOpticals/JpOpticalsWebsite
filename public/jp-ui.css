@@ -7889,7 +7889,7 @@ button.jp-account-button {
 
   .jp-customizer-page__main {
     padding-inline: clamp(12px, 4vw, 18px);
-    padding-top: 8px;
+    padding-top: 0;
     padding-bottom: 104px;
   }
 
@@ -7899,19 +7899,24 @@ button.jp-account-button {
   }
 
   .jp-customizer-page__back-row {
-    min-height: 32px;
-    margin-bottom: 10px;
+    height: 20px;
+    min-height: 20px;
+    margin-bottom: 0;
   }
 
   .jp-customizer-page__back {
-    gap: 6px;
+    width: 24px;
+    height: 24px;
+    margin-bottom: -4px;
+    justify-content: center;
+    gap: 0;
     color: #4d4943;
     font-size: 13px;
   }
 
   .jp-customizer-page__back svg {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
   }
 
   .jp-customizer-page__note {
@@ -7920,7 +7925,7 @@ button.jp-account-button {
 
   .jp-studio {
     --jp-studio-mobile-header-height: 69px;
-    --jp-studio-mobile-visual-height: 432px;
+    --jp-studio-mobile-visual-height: calc(148px + clamp(190px, 54vw, 214px));
     padding-bottom: 20px;
   }
 
@@ -7945,23 +7950,29 @@ button.jp-account-button {
     z-index: 30;
     top: var(--jp-studio-mobile-header-height);
     order: 0;
-    gap: 8px;
+    gap: 2px;
     align-self: stretch;
-    padding: 10px 0 8px;
+    margin-top: -4px;
+    padding: 0 0 4px;
     border-bottom: 1px solid var(--studio-line);
     background: #fff;
     box-shadow: 0 10px 22px rgb(33 28 20 / 7%);
   }
 
   .jp-studio-visual__top {
-    min-height: 34px;
+    margin-top: -2px;
+    min-height: 18px;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 4px;
   }
 
   .jp-studio-visual__label {
     min-width: 0;
+    width: 100%;
+    align-items: center;
     gap: 2px;
+    text-align: center;
   }
 
   .jp-studio-visual__label span,
@@ -8343,22 +8354,12 @@ button.jp-account-button {
 }
 
 @media (max-width: 360px) {
-  .jp-studio {
-    --jp-studio-mobile-visual-height: 414px;
-  }
-
   .jp-studio-actions {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .jp-studio-add {
     grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 400px) and (max-width: 760px) {
-  .jp-studio {
-    --jp-studio-mobile-visual-height: 434px;
   }
 }
 
@@ -8457,8 +8458,9 @@ button.jp-account-button {
   .jp-customizer--pro .jp-studio-actions {
     display: grid;
     grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.8fr);
-    gap: 8px;
-    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+    gap: 6px;
+    margin-top: 8px;
+    padding: 4px 0 calc(4px + env(safe-area-inset-bottom));
   }
 
   .jp-customizer--pro .jp-studio-actions > button {
@@ -8466,26 +8468,26 @@ button.jp-account-button {
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
-    line-height: 1.2;
+    height: 44px;
+    min-height: 44px;
+    line-height: 1.1;
   }
 
   .jp-customizer--pro .jp-studio-reset,
   .jp-customizer--pro .jp-studio-compare {
-    min-height: 50px;
-    padding: 8px;
-    font-size: 12px;
-    letter-spacing: .04em;
+    padding: 4px 6px;
+    font-size: 10px;
+    letter-spacing: .03em;
   }
 
   .jp-customizer--pro .jp-studio-add {
     display: flex;
-    min-height: 50px;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    padding: 8px 10px;
-    font-size: 12px;
-    letter-spacing: .04em;
+    gap: 4px;
+    padding: 4px 6px;
+    font-size: 10px;
+    letter-spacing: .02em;
     text-align: left;
   }
 
@@ -8500,7 +8502,7 @@ button.jp-account-button {
   .jp-customizer--pro .jp-studio-add > span[data-jp-live-total] {
     min-width: 0;
     flex: 0 0 auto;
-    font-size: 15px;
+    font-size: 12px;
     white-space: nowrap;
   }
 
@@ -8547,5 +8549,64 @@ button.jp-account-button {
 
   .jp-customizer--pro .jp-studio-add {
     grid-column: 1 / -1;
+  }
+}
+
+.jp-customizer--pro .jp-studio-swatches--lens {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px 4px;
+  padding-top: 12px;
+}
+
+.jp-customizer--pro .jp-studio-swatches--lens .jp-studio-swatch {
+  display: grid;
+  width: 100%;
+  max-width: 34px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  place-items: center;
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.jp-customizer--pro .jp-studio-swatches--lens .jp-studio-swatch.is-selected {
+  transform: scale(1.08);
+}
+
+.jp-customizer--pro .jp-studio-swatches--lens .jp-studio-swatch__dot {
+  width: 28px;
+  height: 28px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--swatch);
+  box-shadow: none;
+}
+
+.jp-customizer--pro .jp-studio-swatches--lens .jp-studio-swatch__copy,
+.jp-customizer--pro .jp-studio-swatches--lens .jp-studio-swatch .jp-studio-check {
+  display: none;
+}
+
+.jp-customizer--pro .jp-studio-swatches--lens .jp-studio-swatch:focus-visible {
+  outline: 2px solid var(--studio-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .jp-customizer--pro .jp-studio-panel__head h2 {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .jp-customizer--pro .jp-studio-panel__head span,
+  .jp-customizer--pro .jp-studio-panel__head small {
+    font-size: 9px;
   }
 }

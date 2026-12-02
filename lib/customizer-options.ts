@@ -115,6 +115,30 @@ export const CUSTOMIZER_OPTIONS: CustomizerOptions = {
     option("golden", "Golden", 25, true, { color: "#b79a58" }),
     option("silver", "Silver", 15, true, { color: "#b7c0c5" }),
     option("black", "Black", 25, true, { color: "#252322" }),
+    option("transparent", "Transparent", 0, true, { color: "#fffff0" }),
+    option("sky-blue", "Sky blue", 0, true, { color: "#7ed1e3" }),
+    option("electric-blue", "Electric blue", 0, true, { color: "#1f92e5" }),
+    option("pink", "Pink", 0, true, { color: "#fd8dc5" }),
+    option("yellow", "Yellow", 0, true, { color: "#ffec01" }),
+    option("orange-red", "Orange red", 0, true, { color: "#ff4d0f" }),
+    option("brown", "Brown", 0, true, { color: "#8e6836" }),
+    option("orange", "Orange", 0, true, { color: "#ffa500" }),
+    option("deep-purple", "Deep purple", 0, true, { color: "#240a3a" }),
+    option("navy", "Navy", 0, true, { color: "#0e094d" }),
+    option("green", "Green", 0, true, { color: "#297c34" }),
+    option("burgundy", "Burgundy", 0, true, { color: "#6d0101" }),
+    option("red", "Red", 0, true, { color: "#ff0000" }),
+    option("charcoal", "Charcoal", 0, true, { color: "#1b1c17" }),
+    option("magenta", "Magenta", 0, true, { color: "#a4238a" }),
+    option("rust", "Rust", 0, true, { color: "#923b16" }),
+    option("purple", "Purple", 0, true, { color: "#800080" }),
+    option("gray", "Gray", 0, true, { color: "#7c7d7f" }),
+    option("lavender", "Lavender", 0, true, { color: "#e7d7ea" }),
+    option("dark-gray", "Dark gray", 0, true, { color: "#6a696e" }),
+    option("sage", "Sage", 0, true, { color: "#63a671" }),
+    option("burnt-orange", "Burnt orange", 0, true, { color: "#a85819" }),
+    option("cocoa", "Cocoa", 0, true, { color: "#774d26" }),
+    option("deep-blue", "Deep blue", 0, true, { color: "#071b96" }),
   ],
   lensTypes: [
     option("non-prescription", "Non-prescription", 0, true, { meta: "Fashion tint or clear" }),
@@ -122,11 +146,9 @@ export const CUSTOMIZER_OPTIONS: CustomizerOptions = {
     option("readers", "Readers", 45, true, { meta: "Everyday near vision" }),
   ],
   protections: [
-    option("uv", "UV protection", 0, false, { meta: "Blocks UVA + UVB rays" }),
-    option("blue-light", "Blue-light filter", 35, true, { meta: "Softens screen glare" }),
-    option("polarized", "Polarized", 45, true, { meta: "Cuts reflective glare" }),
+    option("scratch-resistant", "Scratch resistance", 0, false, { meta: "Adds daily durability" }),
     option("anti-reflective", "Anti-reflective", 25, true, { meta: "Clearer, cleaner optics" }),
-    option("scratch-resistant", "Scratch resistant", 0, false, { meta: "Adds daily durability" }),
+    option("photochromic", "Photochromic", 45, false, { meta: "Adapts to changing light" }),
   ],
   afterWear: [
     option("fit-check", "Complimentary fit check", 0, false, {
@@ -219,7 +241,11 @@ export function computeCustomizerPricing(input: CustomizerPricingInput): Customi
     input.lensTypeId,
     "non-prescription",
   );
-  const protections = resolveOptionList(CUSTOMIZER_OPTIONS.protections, input.protectionIds, "uv");
+  const protections = resolveOptionList(
+    CUSTOMIZER_OPTIONS.protections,
+    input.protectionIds,
+    "scratch-resistant",
+  );
   const afterWear = resolveOptionList(CUSTOMIZER_OPTIONS.afterWear, input.afterWearIds, "fit-check");
   const engraving = String(input.engraving ?? "")
     .trim()

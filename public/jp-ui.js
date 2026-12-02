@@ -1063,7 +1063,7 @@
 
       customizer.innerHTML = `<div class="jp-customizer__head"><div><${headingTag} id="jp-customizer-title">Build your pair</${headingTag}><p>Choose a frame, then make it yours with a lens that changes the look.</p></div><span class="jp-customizer__live">Live preview</span></div>
         <div class="jp-customizer__layout">
-          <div class="jp-customizer__visual"><div class="jp-customizer__visual-label"><span>Now viewing</span><strong>${escapeHtml(frame.name)}</strong></div>${customizerPreview(frame, lens)}<div class="jp-customizer__visual-foot"><span>${escapeHtml(lens.name)}</span><strong>${escapeHtml(customizerMoney(total, frame.currency || lens.currency || "USD"))}</strong></div></div>
+          <div class="jp-customizer__visual"><div class="jp-customizer__visual-label"><strong>${escapeHtml(frame.name)}</strong></div>${customizerPreview(frame, lens)}<div class="jp-customizer__visual-foot"><span>${escapeHtml(lens.name)}</span><strong>${escapeHtml(customizerMoney(total, frame.currency || lens.currency || "USD"))}</strong></div></div>
           <div class="jp-customizer__controls">
             <div class="jp-customizer__section"><div class="jp-customizer__subhead"><span>1 / Frame</span><small>${visibleFrames.length} available</small></div><div class="jp-customizer__filters"><label>Type<select data-jp-customizer-frame-type>${frameTypes.map((value) => `<option value="${escapeHtml(value)}"${value === state.frameType ? " selected" : ""}>${escapeHtml(value)}</option>`).join("")}</select></label><label>Style<select data-jp-customizer-frame-style>${frameStyles.map((value) => `<option value="${escapeHtml(value)}"${value === state.frameStyle ? " selected" : ""}>${escapeHtml(value)}</option>`).join("")}</select></label></div><div class="jp-customizer__options">${cards || '<p class="jp-customizer__empty">No frames match these filters.</p>'}</div>${visibleFrames.length > 8 ? `<button type="button" class="jp-customizer__show-more" data-jp-customizer-show-all>${state.showAllFrames ? "Show fewer frames" : `View all ${visibleFrames.length} frames`}</button>` : ""}</div>
             <div class="jp-customizer__section"><div class="jp-customizer__subhead"><span>2 / Lens</span><small>${lenses.length} compatible</small></div><div class="jp-customizer__lens-options">${lensCards}</div></div>
@@ -1747,6 +1747,30 @@
         { id: "golden", name: "Golden", color: "#b79a58", price: 25, visual: true },
         { id: "silver", name: "Silver", color: "#b7c0c5", price: 15, visual: true },
         { id: "black", name: "Black", color: "#252322", price: 25, visual: true },
+        { id: "transparent", name: "Transparent", color: "#fffff0", price: 0, visual: true },
+        { id: "sky-blue", name: "Sky blue", color: "#7ed1e3", price: 0, visual: true },
+        { id: "electric-blue", name: "Electric blue", color: "#1f92e5", price: 0, visual: true },
+        { id: "pink", name: "Pink", color: "#fd8dc5", price: 0, visual: true },
+        { id: "yellow", name: "Yellow", color: "#ffec01", price: 0, visual: true },
+        { id: "orange-red", name: "Orange red", color: "#ff4d0f", price: 0, visual: true },
+        { id: "brown", name: "Brown", color: "#8e6836", price: 0, visual: true },
+        { id: "orange", name: "Orange", color: "#ffa500", price: 0, visual: true },
+        { id: "deep-purple", name: "Deep purple", color: "#240a3a", price: 0, visual: true },
+        { id: "navy", name: "Navy", color: "#0e094d", price: 0, visual: true },
+        { id: "green", name: "Green", color: "#297c34", price: 0, visual: true },
+        { id: "burgundy", name: "Burgundy", color: "#6d0101", price: 0, visual: true },
+        { id: "red", name: "Red", color: "#ff0000", price: 0, visual: true },
+        { id: "charcoal", name: "Charcoal", color: "#1b1c17", price: 0, visual: true },
+        { id: "magenta", name: "Magenta", color: "#a4238a", price: 0, visual: true },
+        { id: "rust", name: "Rust", color: "#923b16", price: 0, visual: true },
+        { id: "purple", name: "Purple", color: "#800080", price: 0, visual: true },
+        { id: "gray", name: "Gray", color: "#7c7d7f", price: 0, visual: true },
+        { id: "lavender", name: "Lavender", color: "#e7d7ea", price: 0, visual: true },
+        { id: "dark-gray", name: "Dark gray", color: "#6a696e", price: 0, visual: true },
+        { id: "sage", name: "Sage", color: "#63a671", price: 0, visual: true },
+        { id: "burnt-orange", name: "Burnt orange", color: "#a85819", price: 0, visual: true },
+        { id: "cocoa", name: "Cocoa", color: "#774d26", price: 0, visual: true },
+        { id: "deep-blue", name: "Deep blue", color: "#071b96", price: 0, visual: true },
       ],
       lensTypes: [
         { id: "non-prescription", name: "Non-prescription", meta: "Fashion tint or clear", price: 0, visual: true },
@@ -1754,11 +1778,9 @@
         { id: "readers", name: "Readers", meta: "Everyday near vision", price: 45, visual: true },
       ],
       protections: [
-        { id: "uv", name: "UV protection", meta: "Blocks UVA + UVB rays", price: 0, visual: false },
-        { id: "blue-light", name: "Blue-light filter", meta: "Softens screen glare", price: 35, visual: true },
-        { id: "polarized", name: "Polarized", meta: "Cuts reflective glare", price: 45, visual: true },
+        { id: "scratch-resistant", name: "Scratch resistance", meta: "Adds daily durability", price: 0, visual: false },
         { id: "anti-reflective", name: "Anti-reflective", meta: "Clearer, cleaner optics", price: 25, visual: true },
-        { id: "scratch-resistant", name: "Scratch resistant", meta: "Adds daily durability", price: 0, visual: false },
+        { id: "photochromic", name: "Photochromic", meta: "Adapts to changing light", price: 45, visual: false },
       ],
       afterWear: [
         { id: "fit-check", name: "Complimentary fit check", meta: "A final fit review before dispatch", price: 0, visual: false },
@@ -1771,12 +1793,11 @@
     const STEPS = [
       { id: "frame", label: "Frame", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l1-3h8l1 3h4"/><path d="M4 12v3a3 3 0 0 0 6 0v-3M14 12v3a3 3 0 0 0 6 0v-3"/></svg>' },
       { id: "lens", label: "Lens", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8c2.5-2 13.5-2 16 0v7c-2.5 2-13.5 2-16 0Z"/></svg>' },
-      { id: "design", label: "Design", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 8-8 10-8-10 8-8Z"/><path d="m4 11 8 2 8-2"/></svg>' },
-      { id: "cuts", label: "Cuts", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8-4 8 4-8 4-8-4Z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/></svg>' },
+      { id: "design", label: "Lens Design", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 8-8 10-8-10 8-8Z"/><path d="m4 11 8 2 8-2"/></svg>' },
       { id: "corners", label: "Corners", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V8a3 3 0 0 1 3-3h11"/></svg>' },
-      { id: "color", label: "Color", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8c0-1.7-1.3-3-3-3h-1a2 2 0 0 1-2-2V6a2 2 0 0 0-2-2Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14" cy="7.5" r="1"/></svg>' },
+      { id: "color", label: "Lens Color", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8c0-1.7-1.3-3-3-3h-1a2 2 0 0 1-2-2V6a2 2 0 0 0-2-2Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14" cy="7.5" r="1"/></svg>' },
       { id: "protection", label: "Protection", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>' },
-      { id: "engraving", label: "Engraving", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l3.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg>' },
+      { id: "afterWear", label: "After-wear", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>' },
     ];
 
     const STATE_KEY = "jp_customizer_state_v2";
@@ -1794,7 +1815,7 @@
       lensColor: "silver",
       lensColorTouched: false,
       lensType: "non-prescription",
-      protectionIds: ["uv"],
+      protectionIds: ["scratch-resistant"],
       prescriptionLeft: "",
       prescriptionRight: "",
       engraving: "",
@@ -1960,7 +1981,8 @@
       state.protectionIds = (Array.isArray(state.protectionIds) ? state.protectionIds : [])
         .map(String)
         .filter((id) => options.protections.some((item) => String(item.id) === id));
-      if (!state.protectionIds.length) state.protectionIds = ["uv"];
+      if (!state.protectionIds.length) state.protectionIds = [String(options.protections[0]?.id || "scratch-resistant")];
+      state.engraving = "";
       state.afterWearIds = (Array.isArray(state.afterWearIds) ? state.afterWearIds : [])
         .map(String)
         .filter((id) => options.afterWear.some((item) => String(item.id) === id));
@@ -2193,8 +2215,7 @@
       const chips = [
         { step: "frame", label: current.frame.name, meta: "Frame" },
         { step: "lens", label: current.lens.name, meta: "Lens" },
-        { step: "design", label: current.shape.name, meta: "Shape" },
-        { step: "cuts", label: current.cut.name, meta: "Cut" },
+        { step: "design", label: `${current.shape.name} · ${current.design.name} · ${current.cut.name}`, meta: "Lens design" },
         { step: "corners", label: current.corner.name, meta: "Corners" },
         { step: "color", label: current.color.name, meta: "Color" },
       ];
@@ -2203,13 +2224,6 @@
           step: "protection",
           label: `${current.protection.length} protection`,
           meta: "Protection",
-        });
-      }
-      if (state.engraving.trim()) {
-        chips.push({
-          step: "engraving",
-          label: `“${state.engraving.trim()}”`,
-          meta: "Engraving",
         });
       }
       return chips
@@ -2264,8 +2278,7 @@
         <div class="jp-studio-layout">
           <div class="jp-studio-visual">
             <div class="jp-studio-visual__top">
-              <div class="jp-studio-visual__label"><span>Now viewing</span><strong data-jp-frame-name>${escapeHtml(current.frame.name)}</strong></div>
-              <span class="jp-studio-visual__meta" data-jp-frame-meta>${escapeHtml(current.frame.style || "Classic")} · ${escapeHtml(current.frame.frameType || "Eyewear")}</span>
+              <div class="jp-studio-visual__label"><strong data-jp-frame-name>${escapeHtml(current.frame.name)}</strong></div>
             </div>
             <div class="jp-studio-mount" data-jp-preview-mount>${customizerPreviewPro(current.frame, current.lens, previewSettings)}</div>
             <div class="jp-studio-visual__under">
@@ -2292,7 +2305,6 @@
             <div class="jp-studio-panels">
               <section class="jp-studio-panel" data-jp-panel="frame">
                 <header class="jp-studio-panel__head"><div><span>01</span><h2>Frame</h2></div><small data-jp-frame-count>${visibleFrames().length} frames</small></header>
-                <p class="jp-studio-panel__lede">Choose the silhouette that starts it all.</p>
                 <div class="jp-studio-filters">
                   <label>Type<select data-jp-filter-type>${frameTypes.map((value) => `<option value="${escapeHtml(value)}"${value === state.frameType ? " selected" : ""}>${escapeHtml(value)}</option>`).join("")}</select></label>
                   <label>Style<select data-jp-filter-style>${frameStyles.map((value) => `<option value="${escapeHtml(value)}"${value === state.frameStyle ? " selected" : ""}>${escapeHtml(value)}</option>`).join("")}</select></label>
@@ -2304,46 +2316,36 @@
               </section>
               <section class="jp-studio-panel" data-jp-panel="lens">
                 <header class="jp-studio-panel__head"><div><span>02</span><h2>Lens</h2></div><small data-jp-lens-count>${getLenses().length} compatible</small></header>
-                <p class="jp-studio-panel__lede">Start with the lens technology that fits your days.</p>
                 <div class="jp-studio-lens-grid" data-jp-lens-grid>${lensGridMarkup()}</div>
                 <div class="jp-studio-subhead"><span>Lens type</span><small>Optical or sun</small></div>
                 <div class="jp-studio-choice-grid jp-studio-choice-grid--three">${options.lensTypes.map((item) => choiceMarkup(item, "lensType", item.id === state.lensType, "lensType")).join("")}</div>
                 <div class="jp-studio-prescription" data-jp-prescription></div>
               </section>
               <section class="jp-studio-panel" data-jp-panel="design">
-                <header class="jp-studio-panel__head"><div><span>03</span><h2>Design</h2></div><small>${options.shapes.length} shapes</small></header>
-                <p class="jp-studio-panel__lede">Sculpt the outline, then choose the edge character.</p>
+                <header class="jp-studio-panel__head"><div><span>03</span><h2>Lens Design</h2></div><small>${options.shapes.length + options.designs.length + options.cuts.length} options</small></header>
                 <div class="jp-studio-subhead"><span>Lens shape</span><small>Silhouette</small></div>
                 <div class="jp-studio-shape-grid">${options.shapes.map((item) => choiceMarkup(item, "lensShape", item.id === state.lensShape, "shape")).join("")}</div>
                 <div class="jp-studio-subhead"><span>Edge character</span><small>Design</small></div>
                 <div class="jp-studio-choice-grid jp-studio-choice-grid--two">${options.designs.map((item) => choiceMarkup(item, "lensDesign", item.id === state.lensDesign, "design")).join("")}</div>
-              </section>
-              <section class="jp-studio-panel" data-jp-panel="cuts">
-                <header class="jp-studio-panel__head"><div><span>04</span><h2>Lens cuts</h2></div><small>${options.cuts.length} finishes</small></header>
-                <p class="jp-studio-panel__lede">A fine edge changes how light travels across the lens.</p>
+                <div class="jp-studio-subhead"><span>Lens cut</span><small>Edge finish</small></div>
                 <div class="jp-studio-choice-grid">${options.cuts.map((item) => choiceMarkup(item, "lensCut", item.id === state.lensCut, "cut")).join("")}</div>
               </section>
               <section class="jp-studio-panel" data-jp-panel="corners">
-                <header class="jp-studio-panel__head"><div><span>05</span><h2>Corners</h2></div><small>${options.corners.length} signatures</small></header>
-                <p class="jp-studio-panel__lede">Soft, sharp or sculpted — the corners set the temperament.</p>
+                <header class="jp-studio-panel__head"><div><span>04</span><h2>Corners</h2></div><small>${options.corners.length} signatures</small></header>
                 <div class="jp-studio-corner-grid">${options.corners.map((item) => choiceMarkup(item, "cornerStyle", item.id === state.cornerStyle, "corner")).join("")}</div>
               </section>
               <section class="jp-studio-panel" data-jp-panel="color">
-                <header class="jp-studio-panel__head"><div><span>06</span><h2>Lens color</h2></div><small>Instantly visualized</small></header>
-                <p class="jp-studio-panel__lede">Every tint is applied to the live preview as you choose.</p>
+                <header class="jp-studio-panel__head"><div><span>05</span><h2>Lens color</h2></div><small data-jp-selected-color aria-live="polite">${escapeHtml(current.color.name)}</small></header>
                 <div class="jp-studio-swatches jp-studio-swatches--lens">${options.colors.map((item) => swatchMarkup(item, "lensColor", item.id === state.lensColor, "color")).join("")}</div>
               </section>
               <section class="jp-studio-panel" data-jp-panel="protection">
-                <header class="jp-studio-panel__head"><div><span>07</span><h2>Protection</h2></div><small>Choose one or more</small></header>
-                <p class="jp-studio-panel__lede">Optical properties that change how the lens performs.</p>
+                <header class="jp-studio-panel__head"><div><span>06</span><h2>Protection</h2></div><small>Choose one or more</small></header>
                 <div class="jp-studio-toggle-list">${options.protections.map((item) => toggleMarkup(item, "protectionIds", state.protectionIds.includes(String(item.id)))).join("")}</div>
                 <p class="jp-studio-note">Options marked “No visual change” are optical or durability upgrades — they do not alter the frame’s appearance.</p>
               </section>
-              <section class="jp-studio-panel" data-jp-panel="engraving">
-                <header class="jp-studio-panel__head"><div><span>08</span><h2>Engraving</h2></div><small>Make it yours</small></header>
-                <p class="jp-studio-panel__lede">A quiet signature, etched into the frame.</p>
-                <label class="jp-studio-field">Engraving text <span>Up to 16 characters · ${escapeHtml(moneyWithSign(options.engravingPrice, currency))}</span><input type="text" maxlength="16" value="${escapeHtml(state.engraving)}" data-jp-engraving placeholder="Your initials or a quiet signature"></label>
-                <label class="jp-studio-field">Position<select data-jp-engraving-position><option value="temple"${state.engravingPosition === "temple" ? " selected" : ""}>Outer temple</option><option value="bridge"${state.engravingPosition === "bridge" ? " selected" : ""}>Bridge</option><option value="inner-rim"${state.engravingPosition === "inner-rim" ? " selected" : ""}>Inner rim</option></select></label>
+              <section class="jp-studio-panel" data-jp-panel="afterWear">
+                <header class="jp-studio-panel__head"><div><span>07</span><h2>After-wear</h2></div><small>Care and upgrades</small></header>
+                <p class="jp-studio-panel__lede">Keep your pair protected and ready for the everyday.</p>
                 <div class="jp-studio-subhead"><span>After-wear</span><small>Complimentary + upgrades</small></div>
                 <div class="jp-studio-toggle-list">${options.afterWear.map((item) => toggleMarkup(item, "afterWearIds", state.afterWearIds.includes(String(item.id)))).join("")}</div>
               </section>
@@ -2503,14 +2505,12 @@
       });
       const frameName = customizer.querySelector("[data-jp-frame-name]");
       if (frameName) frameName.textContent = current.frame.name;
-      const frameMeta = customizer.querySelector("[data-jp-frame-meta]");
-      if (frameMeta) {
-        frameMeta.textContent = `${current.frame.style || "Classic"} · ${current.frame.frameType || "Eyewear"}`;
-      }
       const lensSummary = customizer.querySelector("[data-jp-lens-summary]");
       if (lensSummary) {
         lensSummary.textContent = `${current.color.name} lens · ${current.shape.name} · ${current.cut.name} cut`;
       }
+      const selectedColor = customizer.querySelector("[data-jp-selected-color]");
+      if (selectedColor) selectedColor.textContent = current.color.name;
       const chips = customizer.querySelector("[data-jp-chips]");
       if (chips) chips.innerHTML = chipMarkup(current);
       const lines = customizer.querySelector("[data-jp-lines]");
@@ -2546,12 +2546,11 @@
       const customized = {
         frame: state.frameFinish !== "original",
         lens: state.lensType !== "non-prescription",
-        design: state.lensShape !== "soft-square" || state.lensDesign !== "regular",
-        cuts: state.lensCut !== "classic",
+        design: state.lensShape !== "soft-square" || state.lensDesign !== "regular" || state.lensCut !== "classic",
         corners: state.cornerStyle !== "soft",
         color: state.lensColor !== "clear" || state.lensColorTouched,
         protection: state.protectionIds.length > 1,
-        engraving: Boolean(state.engraving.trim()) || state.afterWearIds.length > 1,
+        afterWear: state.afterWearIds.length > 1,
       };
       customizer.querySelectorAll("[data-jp-step]").forEach((step) => {
         step.classList.toggle("has-selection", Boolean(customized[step.dataset.jpStep]));
@@ -2956,8 +2955,6 @@
     if (!back) return;
     const productId = Number(new URLSearchParams(window.location.search).get("productId") || 0);
     back.setAttribute("href", productId ? `/product/${productId}` : "/shop");
-    const label = back.querySelector("span");
-    if (label) label.textContent = productId ? "Back to product" : "Back to eyewear";
   };
 
   const setupProductActions = () => {
